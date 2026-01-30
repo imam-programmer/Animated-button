@@ -1,0 +1,55 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #0f2027;
+}
+button{
+    position: relative;
+    padding: 16px 45px;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(45deg,#ff00cc,#3333ff,#00ffee);
+    border: none;
+    border-radius: 50px;
+    background-size: 300% 300%;
+    cursor: pointer;
+    transition: 0.4s;
+    animation: imam 6s ease infinite;
+    overflow: hidden;
+}
+@keyframes imam{
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
+button:hover{
+    transform: translateY(-16px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,255,255,0.5),
+    0 0 25px rgba(255,0,200,0.4);
+}
+button:after{
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 50%;
+    background: rgba(255,255,255,0.5);
+    top: 0;
+    left: -100%;
+    transform: skew(-25deg);
+    transition: 0.7s;
+}
+button:hover::after{
+    left: 130%;
+}
